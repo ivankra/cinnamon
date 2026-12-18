@@ -47,6 +47,7 @@ class CinnamonUserApplet extends Applet.TextApplet {
         });
 
         this.settings.bind("display-name", "disp_name", this._updateLabel);
+        this.settings.bind("display-hostname", "disp_hostname", this._updateLabel);
         this.settings.bind("display-image", "display_image", this._updatePanelIcon);
 
         userBox.connect('button-press-event', Lang.bind(this, function() {
@@ -115,8 +116,17 @@ class CinnamonUserApplet extends Applet.TextApplet {
     }
 
     _updateLabel() {
-        if (this.disp_name) {
+        const hostname = GLib.get_host_name().split(".")[0];
+
+        if (this.disp_name && this.disp_hostname) {
+            // user@host, as in a shell prompt
+            this.set_applet_label(`${GLib.get_user_name()}@${hostname}`);
+            this._layoutBin.show();
+        } else if (this.disp_name) {
             this.set_applet_label(this._user.get_real_name());
+            this._layoutBin.show();
+        } else if (this.disp_hostname) {
+            this.set_applet_label(hostname);
             this._layoutBin.show();
         } else {
             this.set_applet_label("");

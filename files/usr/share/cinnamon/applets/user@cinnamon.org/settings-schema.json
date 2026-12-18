@@ -4,6 +4,11 @@
     "default" : false,
     "description": "Display user name on panel"
  },
+ "display-hostname" : {
+    "type" : "switch",
+    "default" : false,
+    "description": "Display hostname on panel"
+ },
  "display-image" : {
     "type" : "switch",
     "default" : false,
